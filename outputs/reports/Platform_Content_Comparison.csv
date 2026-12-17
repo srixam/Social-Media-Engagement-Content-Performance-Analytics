@@ -1,0 +1,13 @@
+platform,post_type,Number_of_Posts,Average_Engagement,Median_Engagement,Average_Engagement_Rate
+Twitter,Video,1656,866.47,882.00,25.68
+Twitter,Link,1616,860.47,855.00,26.13
+Facebook,Video,1614,856.24,864.50,25.92
+Facebook,Link,1583,855.02,853.00,25.35
+Linkedin,Video,1677,854.99,858.00,25.56
+Instagram,Video,1666,854.79,855.00,25.73
+Instagram,Link,1679,846.78,833.00,25.63
+Facebook,Image,1717,843.25,842.00,25.03
+Twitter,Image,1663,841.49,838.00,25.32
+Instagram,Image,1674,841.31,833.00,25.35
+Linkedin,Image,1686,839.70,842.00,25.18
+Linkedin,Link,1654,830.94,833.50,24.87

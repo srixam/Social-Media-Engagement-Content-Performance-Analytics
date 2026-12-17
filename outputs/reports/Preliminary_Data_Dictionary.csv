@@ -1,0 +1,19 @@
+Column Name,Data Type,Non-Null Count,Missing Count,Unique Values
+Platform,string,19885,0,4
+Post ID,string,19885,0,19885
+Post Type,string,19885,0,3
+Post Content,string,19885,0,19885
+Post Timestamp,string,19885,0,19885
+Likes,long,19885,0,1001
+Comments,long,19885,0,501
+Shares,long,19885,0,201
+Impressions,long,19885,0,3594
+Reach,long,19885,0,3631
+Engagement Rate,double,19885,0,5241
+Audience Age,long,19885,0,48
+Audience Gender,string,19885,0,3
+Audience Location,string,19885,0,243
+Audience Interests,string,19885,0,971
+Campaign ID,string,4035,15850,4035
+Sentiment,string,9920,9965,3
+Influencer ID,string,1945,17940,1945

@@ -1,0 +1,8 @@
+Column,Lower_Limit,Upper_Limit,Outlier_Count
+Likes,-505.00,1503.00,0
+Comments,-251.00,749.00,0
+Shares,-101.50,302.50,0
+Impressions,-671.00,5185.00,0
+Reach,743.50,6699.50,0
+Engagement Rate,-7.31,54.58,850
+Audience Age,-6.00,90.00,0

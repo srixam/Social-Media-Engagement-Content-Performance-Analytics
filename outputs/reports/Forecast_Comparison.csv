@@ -1,0 +1,3 @@
+Forecast_Model,MAE,RMSE
+Naive,72370.75,139623.44
+Seasonal Naive (12-Month),60003.75,124177.18

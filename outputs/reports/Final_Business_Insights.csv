@@ -1,0 +1,7 @@
+Area,Finding,Evidence
+Platform,Twitter has the highest average engagement among platforms.,Average engagement: 856.09; posts: 4935
+Content Type,Video has the highest average engagement among post types.,Average engagement: 858.12; posts: 6613
+Platform & Content Combination,Twitter + Video achieved the highest average engagement (>=30 posts).,Average engagement: 866.47; median: 882.0; posts: 1656
+Posting Hour,Hour 10:00 shows the highest average engagement.,Average engagement: 866.90; posts: 786
+Posting Weekday,Tuesday shows the highest average engagement by weekday.,Average engagement: 854.70; posts: 2917
+Predictive Model,Random Forest did not outperform the baseline on MAE.,Baseline MAE: 271.12; Random Forest MAE: 271.13; R2: -0.0008

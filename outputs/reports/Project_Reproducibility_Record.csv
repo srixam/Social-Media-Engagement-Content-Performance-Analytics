@@ -1,0 +1,16 @@
+Metadata_Field,Value
+Project_Title,Social Media Engagement & Content Performance Analytics
+Dataset_Rows,19885
+Modelling_Rows,19885
+Training_Rows,15908
+Testing_Rows,3977
+Prediction_Target,total_engagement
+Predictive_Model,Java Random Forest Regressor
+Baseline_Model,Dummy Mean Baseline
+Baseline_MAE,271.1219
+Random_Forest_MAE,271.1292
+Random_Forest_RMSE,324.0602
+Random_Forest_R2,-0.0008
+Java_Version,22.0.2
+OS_Name,Mac OS X
+Execution_Date,2026-12-17 15:47:13

@@ -1,0 +1,9 @@
+# Compiled Java classes
+bin/
+*.class
+
+# macOS / OS & editor artifacts
+.DS_Store
+__pycache__/
+*.log
+.claude/

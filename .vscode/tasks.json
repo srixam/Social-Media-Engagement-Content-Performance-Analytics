@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile Java Project",
+            "type": "shell",
+            "command": "mkdir -p bin && /Library/Java/JavaVirtualMachines/jdk-22.jdk/Contents/Home/bin/javac -d bin $(find src -name '*.java')",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$javac"
+        },
+        {
+            "label": "Run Full Analytics Pipeline (Main)",
+            "type": "shell",
+            "dependsOn": "Compile Java Project",
+            "command": "/Library/Java/JavaVirtualMachines/jdk-22.jdk/Contents/Home/bin/java -cp bin com.socialmedia.Main",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Run Interactive Web Dashboard",
+            "type": "shell",
+            "dependsOn": "Compile Java Project",
+            "command": "/Library/Java/JavaVirtualMachines/jdk-22.jdk/Contents/Home/bin/java -cp bin com.socialmedia.DashboardServer",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        }
+    ]
+}

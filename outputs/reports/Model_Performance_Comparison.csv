@@ -1,0 +1,4 @@
+Model,MAE,RMSE,R2_Score
+Baseline (Dummy Mean),271.1219,323.9377,-0.0000
+Ridge Regression,281.8988,338.4774,-0.0918
+Random Forest Regressor,271.1292,324.0602,-0.0008

@@ -1,0 +1,93 @@
+SOCIAL MEDIA ENGAGEMENT & CONTENT PERFORMANCE ANALYTICS
+Integrated Decision Analysis and Responsible Reporting (Java 22 Pipeline)
+========================================================================
+
+1. EXECUTIVE SUMMARY
+------------------------------------------------------------------------
+This project executes an end-to-end analytics pipeline over 19,885 social
+media posts across 4 platforms and 3 content formats. Total engagement
+reached 16,886,205 interactions (mean 849.19 per post; mean calculated engagement
+rate 25.48%).
+
+Key Verified Outcomes:
+- Highest average engagement platform: Twitter (856.09)
+- Highest average engagement format: Video (858.12)
+- Best platform-content pair (>=30 posts): Twitter + Video (866.47 avg across 1,656 posts)
+- Hypothesis test (Instagram vs Linkedin): Mann-Whitney U Test, stat = 12703295.50, p = 0.4356 (Fail to reject H0)
+- Predictive modelling: Random Forest MAE = 271.13 vs Dummy Baseline MAE = 271.12 (R2 = -0.0008)
+
+2. DATASET DESCRIPTION & DATA QUALITY AUDIT
+------------------------------------------------------------------------
+- Raw dimensions: 19,885 rows x 18 columns (SHA-256: 970fbb5eda9b8433e325c8587d33eeb7ebfb4b0d563283408c17a2aca46191df)
+- Exact duplicate rows removed: 0
+- Remaining missing values after cleaning: 0
+- Identifier coverage: Campaign ID present in 4,035 rows; Influencer ID in 1,945 rows.
+- Sentiment coverage: 9,920 non-null records preserved cleanly as Positive/Neutral/Negative/Unknown.
+
+3. KPI SUMMARY
+------------------------------------------------------------------------
+- Total Posts: 19,885
+- Total Likes: 9,937,012
+- Total Comments: 4,959,101
+- Total Shares: 1,990,092
+- Total Engagement: 16,886,205
+- Average Engagement per Post: 849.19
+- Average Calculated Engagement Rate: 25.48%
+- Average Reach: 3659.02
+- Average Impressions: 2326.14
+
+4. EXPLORATORY & DECISION ANALYSIS FINDINGS
+------------------------------------------------------------------------
+Platform Performance:
+  - Twitter: 4,935 posts | Avg Engagement = 856.09 | Median = 859.0 | Avg Rate = 25.70%
+  - Facebook: 4,914 posts | Avg Engagement = 851.31 | Median = 852.5 | Avg Rate = 25.43%
+  - Instagram: 5,019 posts | Avg Engagement = 847.61 | Median = 842.0 | Avg Rate = 25.57%
+  - Linkedin: 5,017 posts | Avg Engagement = 841.92 | Median = 845.0 | Avg Rate = 25.21%
+
+Content Type Performance:
+  - Video: 6,613 posts | Avg Engagement = 858.12 | Median = 866.0
+  - Link: 6,532 posts | Avg Engagement = 848.15 | Median = 844.0
+  - Image: 6,740 posts | Avg Engagement = 841.44 | Median = 839.0
+
+Timing Patterns:
+- Highest observed posting hour: 10:00 (avg engagement 866.90, n = 786)
+- Highest observed weekday: Tuesday (avg engagement 854.70, n = 2,917)
+
+5. STATISTICAL HYPOTHESIS TESTING
+------------------------------------------------------------------------
+Comparison (Instagram n=5,019 vs Linkedin n=5,017):
+- Selected test: Mann-Whitney U Test
+- Test statistic: 12703295.5000
+- P-value: 0.435648
+- Decision (alpha = 0.05): Fail to reject H0
+- All-platform Kruskal-Wallis H-test: H = 4.7266, p = 0.192943
+
+95% Confidence Intervals for Mean Engagement:
+  - Instagram: mean = 847.61, 95% CI = [838.47, 856.76] (n = 5,019)
+  - Linkedin: mean = 841.92, 95% CI = [832.90, 850.95] (n = 5,017)
+  - Twitter: mean = 856.09, 95% CI = [846.88, 865.30] (n = 4,935)
+  - Facebook: mean = 851.31, 95% CI = [842.15, 860.47] (n = 4,914)
+
+6. PREDICTIVE MODELLING (CHRONOLOGICAL 80/20 SPLIT)
+------------------------------------------------------------------------
+Training rows: 15,908 | Testing rows: 3,977
+  - Baseline (Dummy Mean): MAE = 271.12 | RMSE = 323.94 | R2 = -0.0000
+  - Ridge Regression: MAE = 281.90 | RMSE = 338.48 | R2 = -0.0918
+  - Random Forest Regressor: MAE = 271.13 | RMSE = 324.06 | R2 = -0.0008
+
+Conclusion: Pre-publication metadata alone yields R2 near 0 across models,
+indicating that richer signals (post text semantics, creator followers, paid spend)
+are required before operational deployment.
+
+7. MONTHLY ENGAGEMENT FORECASTING
+------------------------------------------------------------------------
+Span: 2021-03-01 to 2024-03-01 (37 months: 29 train / 8 test)
+  - Naive Forecast: MAE = 72,370.75 | RMSE = 139,623.44
+  - Seasonal Naive (12-Month): MAE = 60,003.75 | RMSE = 124,177.18
+
+8. LIMITATIONS & RESPONSIBLE REPORTING
+------------------------------------------------------------------------
+- Observational data: associations do not establish causality.
+- Sparse metadata: campaign_id and influencer_id apply only to tagged subsets.
+- Predictive model should not be deployed operationally without stronger predictors.
+- Dataset provenance: https://github.com/abhishek07ma/Social_Media_Engagement_Dashboard

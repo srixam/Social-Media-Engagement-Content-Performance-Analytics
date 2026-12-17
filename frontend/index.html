@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Engagement &amp; Content Performance Analytics</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">SM</div>
+        <div>
+          <h2>EngagementIQ</h2>
+          <span>Java 22 Analytics</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="overview">Overview &amp; KPIs</button>
+        <button class="nav-btn" data-view="platforms">Platforms &amp; Content</button>
+        <button class="nav-btn" data-view="audience">Timing &amp; Audience</button>
+        <button class="nav-btn" data-view="stats">Stats &amp; Forecasting</button>
+        <button class="nav-btn" data-view="modeling">ML &amp; Predictor</button>
+        <button class="nav-btn" data-view="gallery">Chart Gallery (20)</button>
+        <button class="nav-btn" data-view="explorer">Data Explorer</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="download-link" href="/report" target="_blank">Open Full HTML Report</a>
+        <a class="download-link secondary" href="/submission/Social_Media_Capstone_Final_Presentation.pptx">Download PPTX Deck</a>
+        <a class="download-link secondary" href="/submission/Social_Media_Capstone_Outputs.zip">Download All Outputs (.zip)</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Executive Overview &amp; KPIs</h1>
+          <p class="subtitle">19,885 Social Media Posts &bull; Interactive Java + Frontend Analytics</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="fPlatform">Platform</label>
+            <select id="fPlatform"><option value="ALL">All Platforms</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="fType">Post Type</label>
+            <select id="fType"><option value="ALL">All Formats</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="fSentiment">Sentiment</label>
+            <select id="fSentiment"><option value="ALL">All Sentiments</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="fTier">Performance</label>
+            <select id="fTier"><option value="ALL">All Tiers</option></select>
+          </div>
+          <button id="btnResetFilters" class="btn-outline">Reset</button>
+        </div>
+      </header>
+
+      <!-- KPI Strip (Always visible) -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Filtered Posts</span>
+          <strong class="kpi-value" id="kPosts">-</strong>
+          <span class="kpi-sub" id="kShare">100% of dataset</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Engagement</span>
+          <strong class="kpi-value" id="kTotal">-</strong>
+          <span class="kpi-sub">Likes + Comments + Shares</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Avg Engagement / Post</span>
+          <strong class="kpi-value" id="kAvg">-</strong>
+          <span class="kpi-sub" id="kMed">Median: -</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Avg Engagement Rate</span>
+          <strong class="kpi-value" id="kRate">-</strong>
+          <span class="kpi-sub">Total Engagement / Reach</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Average Reach</span>
+          <strong class="kpi-value" id="kReach">-</strong>
+          <span class="kpi-sub" id="kImp">Avg Impressions: -</span>
+        </div>
+      </section>
+
+      <!-- View 1: Overview -->
+      <section class="view active" id="view-overview">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Average Engagement by Platform</h3></div>
+            <canvas id="cOverviewPlatform"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Average Engagement by Content Type</h3></div>
+            <canvas id="cOverviewType"></canvas>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Monthly Engagement Trend (Filtered)</h3></div>
+            <canvas id="cOverviewMonthly"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Key Business Insights</h3></div>
+            <div id="insightsList" class="insights-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Platforms & Content -->
+      <section class="view" id="view-platforms">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Engagement Breakdown (Likes vs Comments vs Shares)</h3></div>
+            <canvas id="cComponents"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Sentiment Average Engagement</h3></div>
+            <canvas id="cSentiment"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Platform &amp; Content Type Decision Support Summary (&ge; 30 Posts)</h3></div>
+          <div class="table-wrap"><table id="tDecisionSupport"></table></div>
+        </div>
+      </section>
+
+      <!-- View 3: Timing & Audience -->
+      <section class="view" id="view-audience">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Average Engagement by Posting Hour (0&ndash;23h)</h3></div>
+            <canvas id="cHour"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Average Engagement by Day of Week</h3></div>
+            <canvas id="cWeekday"></canvas>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Audience Age Group Engagement</h3></div>
+            <canvas id="cAgeGroup"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Audience Gender Engagement</h3></div>
+            <canvas id="cGender"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 4: Stats & Forecasting -->
+      <section class="view" id="view-stats">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Statistical Hypothesis Tests</h3></div>
+            <div class="table-wrap"><table id="tStats"></table></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Platform 95% Confidence Intervals</h3></div>
+            <div class="table-wrap"><table id="tCI"></table></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Monthly Forecast Comparison (Test Period)</h3></div>
+            <canvas id="cForecast"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Forecast Benchmark Metrics &amp; Monthly Values</h3></div>
+            <div class="table-wrap"><table id="tForecastComp"></table></div>
+            <div class="table-wrap mt-16"><table id="tForecastRows"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 5: ML & Engagement Predictor -->
+      <section class="view" id="view-modeling">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Predictive Model Comparison (Chronological 80/20 Split)</h3></div>
+            <div class="table-wrap"><table id="tModels"></table></div>
+            <div class="notice mt-16">
+              <strong>Responsible Reporting Note:</strong> Pre-publication metadata alone achieves R&sup2; near 0 across linear and tree models. Use the estimator alongside A/B testing rather than as an automated production gate.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Interactive Post Engagement Estimator (Java Backend API)</h3></div>
+            <form id="predictForm" class="predict-form">
+              <div class="form-grid">
+                <div>
+                  <label for="pPlatform">Platform</label>
+                  <select id="pPlatform"></select>
+                </div>
+                <div>
+                  <label for="pType">Post Type</label>
+                  <select id="pType"></select>
+                </div>
+                <div>
+                  <label for="pHour">Posting Hour (0-23)</label>
+                  <input id="pHour" type="number" min="0" max="23" value="10" />
+                </div>
+                <div>
+                  <label for="pWeekday">Day of Week</label>
+                  <select id="pWeekday">
+                    <option value="0">Monday</option>
+                    <option value="1" selected>Tuesday</option>
+                    <option value="2">Wednesday</option>
+                    <option value="3">Thursday</option>
+                    <option value="4">Friday</option>
+                    <option value="5">Saturday</option>
+                    <option value="6">Sunday</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="pAge">Target Audience Age</label>
+                  <input id="pAge" type="number" min="13" max="80" value="30" />
+                </div>
+                <div>
+                  <label for="pGender">Audience Gender</label>
+                  <select id="pGender"></select>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Estimate Engagement</button>
+            </form>
+            <div id="predictResult" class="predict-result hidden"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Project Limitations &amp; Scope</h3></div>
+          <div class="table-wrap"><table id="tLimitations"></table></div>
+        </div>
+      </section>
+
+      <!-- View 6: Chart Gallery -->
+      <section class="view" id="view-gallery">
+        <div class="card">
+          <div class="card-head">
+            <h3>Java Graphics2D Analytical Charts (Click any chart to enlarge)</h3>
+          </div>
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- View 7: Data Explorer -->
+      <section class="view" id="view-explorer">
+        <div class="card">
+          <div class="card-head row-between">
+            <h3>Filtered Posts Explorer (Showing first 100 matching rows)</h3>
+            <input type="text" id="searchBox" class="search-input" placeholder="Search platform, post type, tier, sentiment..." />
+          </div>
+          <div class="table-wrap"><table id="tExplorer"></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-inner">
+      <button id="closeLightbox" class="lightbox-close">&times;</button>
+      <h4 id="lightboxTitle"></h4>
+      <img id="lightboxImg" src="" alt="Chart Preview" />
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

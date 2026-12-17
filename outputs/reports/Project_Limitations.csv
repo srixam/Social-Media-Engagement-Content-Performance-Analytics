@@ -1,0 +1,6 @@
+Area,Limitation,Impact
+Missing identifiers,"Campaign ID present in 4,035 rows and Influencer ID in 1,945 rows.",Campaign-level and influencer-level comparisons apply only to tagged subset posts.
+Partial Sentiment,"Sentiment populated in 9,920 of 19,885 rows (~50%); remaining labelled 'Unknown'.",Sentiment findings reflect only posts with recorded sentiment labels.
+Causality,The analysis is observational.,"Observed differences do not prove that platform, format, or posting time caused engagement."
+Predictive modelling,Pre-publication metadata features show near-zero predictive signal (R2 near 0).,Do not deploy the model operationally without richer creator/content features.
+Forecasting,Monthly aggregate data has a short span and potentially unstable seasonality.,Treat forecasts as exploratory benchmarks rather than guaranteed outcomes.
